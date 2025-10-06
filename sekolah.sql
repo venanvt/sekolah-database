@@ -36,3 +36,44 @@ VALUES
 (4, 'Sastra', 95),
 (5, 'Geografi', 80),
 (5, 'Sejarah', 84);
+
+-- TABEL DATA
+SELECT * FROM nilai;
+SELECT * FROM siswa;
+
+-- TAMPILAN JURUSAN IPA
+SELECT nama, umur, jurusan
+FROM siswa
+WHERE jurusan = 'IPA';
+
+-- RATA RATA NILAI
+SELECT siswa.nama, AVG(nilai.nilai) AS rata_nilai
+FROM siswa
+JOIN nilai ON siswa.id = nilai.siswa_id
+GROUP BY siswa.nama;
+
+-- RATA RATA DETAIL LENGKAP
+SELECT
+    siswa.nama,
+    siswa.jurusan,
+    COUNT(nilai.id) AS jumlah_mapel,
+    ROUND(AVG(nilai.nilai), 2) AS rata_nilai
+FROM siswa
+JOIN nilai ON siswa.id = nilai.siswa_id
+GROUP BY siswa.nama, siswa.jurusan
+ORDER BY rata_nilai DESC;
+
+-- UPDATE DATA SISWA
+UPDATE siswa
+SET jurusan = 'IPS'
+WHERE nama = 'Andi';
+
+-- HASIL UPDATE ANDI
+SELECT * FROM siswa WHERE nama = 'Andi';
+
+-- HAPUS NILAI
+DELETE FROM nilai
+WHERE siswa_id = 1 AND mata_pelajaran = 'Fisika';
+
+-- HASIL UPDATE NILAI
+SELECT * FROM nilai WHERE siswa_id = 1;
